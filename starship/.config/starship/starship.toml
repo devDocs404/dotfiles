@@ -1,0 +1,219 @@
+##############################################
+# STARSHIP PROMPT CONFIG (FIXED ICONS)
+##############################################
+
+palette = "flexokiDark"
+add_newline = true
+
+format = """
+$directory\
+$git_branch\
+$git_status\
+$fill\
+$python\
+$bun\
+$lua\
+$nodejs\
+$golang\
+$haskell\
+$rust\
+$ruby\
+$package\
+$aws\
+$docker_context\
+$jobs\
+$cmd_duration\
+$line_break\
+$character
+"""
+
+##############################################
+# DIRECTORY
+##############################################
+[directory]
+style = "bold fg:primary"
+format = "[$path]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+truncate_to_repo = false
+
+[directory.substitutions]
+"Documents" = "󰈙"
+"Downloads" = " "
+"Music" = " "
+"Pictures" = " "
+
+##############################################
+# GIT
+##############################################
+[git_branch]
+symbol = " "
+style = "fg:success"
+format = " on [$symbol$branch]($style)"
+
+[git_status]
+style = "fg:success"
+format = "([$all_status$ahead_behind]($style)) "
+
+##############################################
+# LANGUAGE RUNTIME MODULES (FIXED ICONS)
+##############################################
+[python]
+symbol = " "
+style = "fg:accent"
+format = "[$symbol$version]($style)"
+
+[lua]
+symbol = " "
+style = "fg:primary"
+
+[nodejs]
+symbol = " "
+style = "fg:primary"
+
+[bun]
+symbol = " "
+style = "fg:accent"
+
+[golang]
+symbol = " "
+style = "fg:primary"
+
+[haskell]
+symbol = " "
+style = "fg:primary"
+
+[rust]
+symbol = " "
+style = "fg:warning"
+
+[ruby]
+symbol = " "
+style = "fg:primary"
+
+[package]
+symbol = "󰏗 "
+style = "fg:info"
+
+##############################################
+# CLOUD / DEVOPS
+##############################################
+[aws]
+symbol = " "
+style = "fg:info"
+format = "[$symbol$profile]($style)"
+
+[docker_context]
+symbol = " "
+style = "fg:accent"
+format = "[$symbol]($style) $path"
+detect_files = ["docker-compose.yml", "docker-compose.yaml", "Dockerfile"]
+detect_extensions = ["Dockerfile"]
+
+##############################################
+# JOBS | CMD DURATION
+##############################################
+[jobs]
+symbol = "󰁞 "
+style = "fg:error"
+number_threshold = 1
+format = "[$symbol$number]($style)"
+
+[cmd_duration]
+min_time = 500
+style = "fg:muted"
+format = "[$duration]($style)"
+
+##############################################
+# PROMPT SYMBOL
+##############################################
+[character]
+success_symbol = "[❯](bold success)"
+error_symbol = "[❯](bold error)"
+
+##############################################
+# FILL
+##############################################
+[fill]
+symbol = " "
+style = "fg:muted"
+
+##############################################
+# PALETTES
+##############################################
+[palettes.catppuccin]
+primary     = "#1e66f5"
+secondary   = "#209fb5"
+accent      = "#ea76cb"
+error       = "#d20f39"
+warning     = "#df8e1d"
+success     = "#a6d189"
+info        = "#04a5e5"
+foreground  = "#4c4f69"
+muted       = "#6c6f85"
+background  = "#eff1f5"
+
+[palettes.nord]
+primary     = "#88c0d0"
+secondary   = "#81a1c1"
+accent      = "#8fbcbb"
+error       = "#bf616a"
+warning     = "#d08770"
+success     = "#a3be8c"
+info        = "#ebcb8b"
+foreground  = "#d8dee9"
+muted       = "#4c566a"
+background  = "#2e3440"
+
+[palettes.onedark]
+primary     = "#61afef"
+secondary   = "#56b6c2"
+accent      = "#c678dd"
+error       = "#e06c75"
+warning     = "#d19a66"
+success     = "#98c379"
+info        = "#e5c07b"
+foreground  = "#abb2bf"
+muted       = "#5c6370"
+background  = "#282c34"
+
+[palettes.dracula]
+primary     = "#bd93f9"
+secondary   = "#8be9fd"
+accent      = "#ff79c6"
+error       = "#ff5555"
+warning     = "#ffb86c"
+success     = "#50fa7b"
+info        = "#f1fa8c"
+foreground  = "#f8f8f2"
+muted       = "#6272a4"
+background  = "#282a36"
+
+
+[palettes.flexokiDark]
+primary     = "#4385be"
+secondary   = "#3aa99f"
+accent      = "#3aa99f"
+error       = "#4385be"
+warning     = "#3aa99f"
+success     = "#4385be"
+info        = "#3aa99f"
+foreground  = "#cecdc3"
+muted       = "#cecdc3"
+background  = "#100f0f"
+cursor      = "#cecdc3"
+
+
+[palettes.darkModern]
+primary     = "#0078d4"
+secondary   = "#1db4d6"
+accent      = "#1db4d6"
+error       = "#0078d4"
+warning     = "#1db4d6"
+success     = "#0078d4"
+info        = "#1db4d6"
+foreground  = "#cccccc"
+muted       = "#cccccc"
+background  = "#1f1f1f"
+cursor      = "#ffffff"
+

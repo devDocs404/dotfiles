@@ -1,0 +1,210 @@
+##############################################
+# STARSHIP PROMPT CONFIG
+# Clean | Modern | Theme-Driven | Minimal
+##############################################
+
+# This line gets auto-updated by .zshrc
+palette = "onedark"
+add_newline = true
+
+##############################################
+# MAIN LAYOUT
+##############################################
+format = """
+$directory\
+$git_branch\
+$git_status\
+$fill\
+$python\
+$bun\
+$lua\
+$nodejs\
+$golang\
+$haskell\
+$rust\
+$ruby\
+$package\
+$aws\
+$docker_context\
+$jobs\
+$cmd_duration\
+$line_break\
+$character
+"""
+
+##############################################
+# DIRECTORY MODULE
+##############################################
+[directory]
+style = "bold fg:primary"
+format = "[$path]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+truncate_to_repo = false
+
+[directory.substitutions]
+"Documents" = "󰈙"
+"Downloads" = " "
+"Music" = " "
+"Pictures" = " "
+
+##############################################
+# GIT MODULES
+##############################################
+[git_branch]
+symbol = ""
+style = "fg:success"
+format = " on [$symbol$branch]($style)"
+
+[git_status]
+style = "fg:success"
+format = "([$all_status$ahead_behind]($style)) "
+
+##############################################
+# LANGUAGE RUNTIME MODULES
+##############################################
+[python]
+style = "fg:accent"
+symbol = " "
+format = "[$symbol$version]($style)"
+pyenv_version_name = true
+pyenv_prefix = ""
+
+[lua]
+symbol = " "
+style = "fg:primary"
+
+[nodejs]
+symbol = " "
+style = "fg:primary"
+
+[bun]
+symbol = " "
+style = "fg:accent"
+
+[golang]
+symbol = " "
+style = "fg:primary"
+
+[haskell]
+symbol = " "
+style = "fg:primary"
+
+[rust]
+symbol = " "
+style = "fg:warning"
+
+[ruby]
+symbol = " "
+style = "fg:primary"
+
+[package]
+symbol = "󰏗 "
+style = "fg:info"
+
+##############################################
+# CLOUD / DEVOPS MODULES
+##############################################
+[aws]
+symbol = " "
+style = "fg:info"
+format = "[$symbol$profile]($style)"
+
+[docker_context]
+symbol = " "
+style = "fg:accent"
+format = "[$symbol]($style) $path"
+detect_files = ["docker-compose.yml", "docker-compose.yaml", "Dockerfile"]
+detect_extensions = ["Dockerfile"]
+
+##############################################
+# JOBS | CMD DURATION
+##############################################
+[jobs]
+symbol = " "
+style = "fg:error"
+number_threshold = 1
+format = "[$symbol$number]($style)"
+
+[cmd_duration]
+min_time = 500
+style = "fg:muted"
+format = "[$duration]($style)"
+
+##############################################
+# PROMPT SYMBOL
+##############################################
+[character]
+success_symbol = "[❯](bold success)"
+error_symbol = "[❯](bold error)"
+
+##############################################
+# FILLER
+##############################################
+[fill]
+symbol = " "
+style = "fg:muted"
+
+##############################################
+# CATPPUCCIN LATTE (OFFICIAL COLORS)
+##############################################
+[palettes.catppuccin]
+# Catppuccin Latte - Light theme
+primary     = "#1e66f5"  # Blue
+secondary   = "#209fb5"  # Sapphire
+accent      = "#ea76cb"  # Pink
+error       = "#d20f39"  # Red
+warning     = "#df8e1d"  # Yellow
+success     = "#a6d189"  # Green (adjusted for better visibility)
+info        = "#04a5e5"  # Sky
+foreground  = "#4c4f69"  # Text
+muted       = "#6c6f85"  # Subtext0
+background  = "#eff1f5"  # Base
+
+##############################################
+# NORD (OFFICIAL COLORS)
+##############################################
+[palettes.nord]
+# Nord - Arctic blue theme
+primary     = "#88c0d0"  # Frost nord8
+secondary   = "#81a1c1"  # Frost nord9
+accent      = "#8fbcbb"  # Frost nord7
+error       = "#bf616a"  # Aurora nord11 (red)
+warning     = "#d08770"  # Aurora nord12 (orange)
+success     = "#a3be8c"  # Aurora nord14 (green)
+info        = "#ebcb8b"  # Aurora nord13 (yellow)
+foreground  = "#d8dee9"  # Snow Storm nord4
+muted       = "#4c566a"  # Polar Night nord3
+background  = "#2e3440"  # Polar Night nord0
+
+##############################################
+# ONE DARK (OFFICIAL ATOM COLORS)
+##############################################
+[palettes.onedark]
+# One Dark - Atom's default dark theme
+primary     = "#61afef"  # Blue
+secondary   = "#56b6c2"  # Cyan
+accent      = "#c678dd"  # Magenta/Purple
+error       = "#e06c75"  # Red
+warning     = "#d19a66"  # Orange
+success     = "#98c379"  # Green
+info        = "#e5c07b"  # Yellow
+foreground  = "#abb2bf"  # Foreground
+muted       = "#5c6370"  # Comment gray
+background  = "#282c34"  # Background
+
+##############################################
+# DRACULA (OFFICIAL COLORS)
+##############################################
+[palettes.dracula]
+# Dracula - Dark theme with vibrant colors
+primary     = "#bd93f9"  # Purple
+secondary   = "#8be9fd"  # Cyan
+accent      = "#ff79c6"  # Pink
+error       = "#ff5555"  # Red
+warning     = "#ffb86c"  # Orange
+success     = "#50fa7b"  # Green
+info        = "#f1fa8c"  # Yellow
+foreground  = "#f8f8f2"  # Foreground
+muted       = "#6272a4"  # Comment
+background  = "#282a36"  # Background
